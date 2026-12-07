@@ -2,9 +2,41 @@
 
 **Autor:** Iván Reyes. **Evaluación:** rúbrica institucional.
 
+## Estado de la entrega
+
+| Elemento | Estado |
+|---|---|
+| Seis funciones de [src/actividad.mjs](src/actividad.mjs) | Implementadas |
+| Comprobaciones del caso (`node scripts/ejecutar.mjs`) | **29/29** |
+| Pruebas automáticas (`node --test test/*.test.mjs`) | **39/39** |
+| Trazabilidad de CAC-201 y CAC-202 | 3 eventos cada uno ([evidencias/trazabilidad.txt](evidencias/trazabilidad.txt)) |
+| Evidencias de una misma ejecución | [evidencias/](evidencias/) |
+| Informe técnico | [docs/INFORME.md](docs/INFORME.md) |
+| Matriz de requisitos, pruebas y evidencias | [docs/MATRIZ.md](docs/MATRIZ.md) |
+| Registro de cambios | `git log` |
+
+**Requisitos:** Node.js 24 (verificado con 24.22.3); no requiere paquetes de npm. Archivos modificados: `src/actividad.mjs`, `docs/INFORME.md`, este README y `.gitignore` (este último para no versionar el PDF del caso, que tiene derechos reservados). Se añadieron `docs/MATRIZ.md` y `evidencias/`. Las pruebas originales no se modificaron.
+
+Para reproducir la entrega:
+
+```sh
+node scripts/diagnostico.mjs
+node --test test/base.test.mjs
+node scripts/ejecutar.mjs
+node --test test/*.test.mjs
+node scripts/trazabilidad.mjs CAC-201
+node scripts/trazabilidad.mjs CAC-202
+```
+
+Cada ejecución genera identidades nuevas, por lo que los hashes cambian; las evidencias versionadas corresponden a una única ejecución.
+
+---
+
+*Instrucciones originales de la actividad:*
+
 ## Situación y objetivo
 
-CacaoAndes necesita evaluar un registro verificable de lotes entre productor, cooperativa, transportista y exportador. El caso completo está en `su plataforma CANVAS`. Su trabajo consiste en completar seis funciones de `src/actividad.mjs`, generar evidencias y justificar las decisiones. Se puede utilizar como referencia el laboratorio trabajado en clase con el docente.
+CacaoAndes necesita evaluar un registro verificable de lotes entre productor, cooperativa, transportista y exportador. El caso completo está en el documento «Escenario de estudio Semana 1» publicado en la plataforma CANVAS. Su trabajo consiste en completar seis funciones de `src/actividad.mjs`, generar evidencias y justificar las decisiones. Se puede utilizar como referencia el laboratorio trabajado en clase con el docente.
 
 El archivo `datos/caso.json` incluye seis eventos, dos lotes y cuatro organizaciones. CAC-201 tiene 150 sacos y CAC-202 tiene 90. Cada lote tiene registro, despacho y recepción. Se conservan el contrato de datos y las herramientas del guiado. El tiempo orientativo de trabajo autónomo es de tres a cuatro horas.
 
