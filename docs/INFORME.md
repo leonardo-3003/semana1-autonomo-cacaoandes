@@ -1,6 +1,6 @@
 # Informe de la práctica
 
-Autor o integrantes: Leonardo Carrion (leonardo-3003), Jose Luis Chanahuano Azogue (JoseLuisCh), Monkyfernando15
+Autor o integrantes: Leonardo Carrion (leonardo-3003), Jose Luis Chanahuano Azogue (JoseLuisCh), Denis Fernando Llamuca Melena (Monkyfernando15)
 Fecha: 2026-12-06
 Versión de Node.js: 24.22.3 (el material se verificó con 24.22.1; misma línea mayor)
 Identificador de la entrega o commit: ver `git log` (commit de implementación `ad230de` y siguientes)
