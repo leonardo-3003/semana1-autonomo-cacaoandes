@@ -1,0 +1,24 @@
+{
+  "transaccion": {
+    "evento": {
+      "id": "CA-001",
+      "lote": "CAC-201",
+      "tipo": "REGISTRO",
+      "emisor": "productor",
+      "cantidad": 150,
+      "fecha": "2026-10-12T09:00:00.000Z"
+    },
+    "firma": "xChNu+FCoWqptJUmdLxa1OMVmEMXtXQ4E7lvzmGraCY5emXjPZDZ4BStusdAI4/I0eXaDenlN2pJFnaaqQx9Bw=="
+  },
+  "prueba": {
+    "indice": 0,
+    "total": 2,
+    "hermanos": [
+      {
+        "lado": "derecha",
+        "hash": "895c8ea925b751dfbbce3aa89aae3fcfebde4adbcdeeb369f04609d6214f05a5"
+      }
+    ]
+  },
+  "raiz": "bb0ed7d1d1cc0d953b49cf30f8e8720d2810ee34528b5bc9b55a260f096af097"
+}

@@ -1,0 +1,47 @@
+✔ E01 evento completo y permitido (6.3579ms)
+✔ E02 cantidad negativa (0.8233ms)
+✔ E03 emisor no admitido (0.6841ms)
+✔ E04 fecha imposible (1.5552ms)
+✔ E05 campo inesperado (0.5757ms)
+✔ F01 firma del emisor autorizado (1.2727ms)
+✔ F02 contenido modificado conserva firma antigua (0.7573ms)
+✔ F03 firma válida de una identidad diferente (0.797ms)
+✔ F04 firma reutilizada en otra red (0.8401ms)
+✔ Q01 cuatro validadores independientes (2.0106ms)
+✔ Q02 un validador ausente quedan tres (2.18ms)
+✔ Q03 dos validadores ausentes (1.218ms)
+✔ Q04 un voto repetido no aumenta el poder (1.0475ms)
+✔ Q05 tres firmas bajo una sola organización (1.4239ms)
+✔ Q06 voto de identidad desconocida (1.2435ms)
+✔ Q07 firmas válidas para otro bloque (0.67ms)
+✔ M01 inclusión contra raíz de referencia (0.6867ms)
+✔ M02 transacción modificada (0.3369ms)
+✔ M03 hermano alterado en la prueba (0.5383ms)
+✔ C01 historial íntegro y certificado (9.1977ms)
+✔ C02 alteración de un registro (13.7167ms)
+✔ C03 recálculo de hashes no renueva firmas (6.5698ms)
+✔ C04 truncamiento frente a checkpoint confiable (6.8865ms)
+✔ C05 un prefijo válido requiere referencia para detectar truncamiento (5.6867ms)
+✔ C06 evento repetido aunque se vuelva a firmar el bloque (9.6016ms)
+✔ R01 respaldo y contraseña correctos (84.405ms)
+✔ R02 contraseña incorrecta (90.0717ms)
+✔ R03 identidad recuperada diferente a la autorizada (89.6259ms)
+✔ R04 respaldo cifrado manipulado (86.9929ms)
+✔ B01 vector conocido SHA-256 (3.1141ms)
+✔ B02 el orden de campos no altera la representación canónica (0.5067ms)
+✔ B03 se rechazan valores no admitidos (0.6239ms)
+✔ B04 Merkle admite una sola hoja (4.1524ms)
+✔ B05 Merkle comprueba cada hoja de un árbol impar (1.1787ms)
+✔ B06 una prueba no acepta una posición fuera del árbol (0.3977ms)
+✔ B07 firmas separadas por dominio (8.5912ms)
+✔ B08 respaldo recupera la misma huella pública (175.2562ms)
+✔ B09 una contraseña incorrecta no recupera la clave (178.9159ms)
+✔ B10 el formato del respaldo limita los parámetros de derivación (95.1692ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 834.4089
