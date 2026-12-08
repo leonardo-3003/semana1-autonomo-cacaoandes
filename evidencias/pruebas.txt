@@ -1,3 +1,5 @@
+Comando asociado: node --test test/*.test.mjs
+
 ✔ E01 evento completo y permitido (6.3579ms)
 ✔ E02 cantidad negativa (0.8233ms)
 ✔ E03 emisor no admitido (0.6841ms)
