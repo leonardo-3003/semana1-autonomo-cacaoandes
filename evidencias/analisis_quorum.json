@@ -1,0 +1,65 @@
+{
+  "fuente": "evidencias/ (misma ejecución que resultados.json)",
+  "bloque": 0,
+  "hashBloque": "6f7283708618876ff83cdd92137df26d31bd75bb90f186bd9aa17664d3c708a7",
+  "quorum": {
+    "Q01 cuatro validadores": {
+      "aceptado": true,
+      "votosValidos": 4,
+      "organizaciones": 4,
+      "errores": []
+    },
+    "Q02 tres validadores (uno ausente)": {
+      "aceptado": true,
+      "votosValidos": 3,
+      "organizaciones": 3,
+      "errores": []
+    },
+    "Q03 dos validadores (dos ausentes)": {
+      "aceptado": false,
+      "votosValidos": 2,
+      "organizaciones": 2,
+      "errores": []
+    },
+    "Q04 voto repetido": {
+      "aceptado": false,
+      "votosValidos": 2,
+      "organizaciones": 2,
+      "errores": [
+        "Validador duplicado."
+      ]
+    },
+    "Q05 tres claves de una sola organizacion": {
+      "aceptado": false,
+      "votosValidos": 3,
+      "organizaciones": 1,
+      "errores": []
+    },
+    "Q06 validador desconocido": {
+      "aceptado": false,
+      "votosValidos": 3,
+      "organizaciones": 3,
+      "errores": [
+        "Validador desconocido."
+      ]
+    },
+    "Q07 votos validos usados en otro bloque": {
+      "aceptado": false,
+      "votosValidos": 0,
+      "organizaciones": 0,
+      "errores": [
+        "Voto con contenido o firma inválidos.",
+        "Voto con contenido o firma inválidos.",
+        "Voto con contenido o firma inválidos."
+      ]
+    }
+  },
+  "replicas_sha256": {
+    "cadena.json": "987ae0534a17ea648c95d4b2d09d0362cc9ce311d5402aea13b12e91bdfeb023",
+    "nodos/productor.json": "987ae0534a17ea648c95d4b2d09d0362cc9ce311d5402aea13b12e91bdfeb023",
+    "nodos/cooperativa.json": "987ae0534a17ea648c95d4b2d09d0362cc9ce311d5402aea13b12e91bdfeb023",
+    "nodos/transportista.json": "987ae0534a17ea648c95d4b2d09d0362cc9ce311d5402aea13b12e91bdfeb023",
+    "nodos/exportador.json": "987ae0534a17ea648c95d4b2d09d0362cc9ce311d5402aea13b12e91bdfeb023"
+  },
+  "replicas_identicas": true
+}
