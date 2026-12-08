@@ -77,6 +77,8 @@ Con archivos separados, cada organización tendría solo su tramo y nada uniría
 
 ## Resultados y evidencias
 
+Detalle del quórum: `node scripts/analisis_quorum.mjs` aplica `evaluarQuorum` a los votos del bloque 0 de **la misma ejecución** (lee `evidencias/`, sin claves privadas) y guarda `votosValidos`, `organizaciones` y `errores` de cada caso en [evidencias/analisis_quorum.json](../evidencias/analisis_quorum.json). `resultados.json` solo guarda aceptado o rechazado.
+
 Comandos: `node scripts/ejecutar.mjs` dio **29/29** ([evidencias/resultados.json](../evidencias/resultados.json)) y `node --test test/*.test.mjs` dio **39/39** ([evidencias/pruebas.txt](../evidencias/pruebas.txt)). Cada grupo `--grupo=E|F|M|Q|C|R` se comprobó por separado sin errores.
 
 | Caso | Esperado | Obtenido | Archivo o comando | Interpretación |
@@ -87,13 +89,13 @@ Comandos: `node scripts/ejecutar.mjs` dio **29/29** ([evidencias/resultados.json
 | Firma en otra red (F04) | Rechazar | Rechazado | `resultados.json` | El dominio `EVENTO:red` impide reutilizar firmas entre redes. |
 | Emisor externo, fecha imposible, campo extra (E03 a E05) | Rechazar | Rechazado | `resultados.json` | Contrato estricto: no se admiten emisores externos ni campos adicionales (p. ej. secretos), y el 30 de febrero no existe. |
 | Inclusión válida y prueba alterada (M01 a M03) | Aceptar y rechazar | Aceptado / rechazado / rechazado | `inclusion.json` | La transacción CA-001 se verifica con un solo hermano contra la raíz `bb0ed7d1…`, sin usar el resto del bloque. Alterar el lote o el hermano cambia el resultado. |
-| Cuatro validadores (Q01) | Aceptar | Aceptado | `resultados.json` | 4 votos y 4 organizaciones. |
-| Tres votos independientes (Q02) | Aceptar | Aceptado | `resultados.json` | Con un validador ausente se cumple justo el umbral. |
-| Solo dos votos (Q03) | Rechazar | Rechazado | `resultados.json` | Con dos ausentes la propuesta se detiene. |
-| Voto repetido (Q04) | Rechazar | Rechazado | `resultados.json` | Repetir un voto no suma poder; además genera un error que bloquea el bloque. |
-| Tres claves de una organización (Q05) | Rechazar | Rechazado | `resultados.json` | 3 votos válidos pero 1 organización: se distingue entre claves y organizaciones. |
-| Validador desconocido (Q06) | Rechazar | Rechazado | `resultados.json` | Hay 3 votos correctos, pero el voto ajeno al registro invalida la propuesta (política estricta). |
-| Votos para otro bloque (Q07) | Rechazar | Rechazado | `resultados.json` | Las firmas son válidas, pero sobre otro hash: no aprueban este bloque. |
+| Cuatro validadores (Q01) | Aceptar | Aceptado: 4 votos válidos, 4 organizaciones, 0 errores | `analisis_quorum.json` | Supera el umbral con margen. |
+| Tres votos independientes (Q02) | Aceptar | Aceptado: 3 votos, 3 organizaciones, 0 errores | `analisis_quorum.json` | Con un validador ausente se cumple justo el umbral. |
+| Solo dos votos (Q03) | Rechazar | Rechazado: 2 votos, 2 organizaciones, 0 errores | `analisis_quorum.json` | No hay ningún voto inválido: se rechaza por **umbral**. Es pérdida de disponibilidad, no un ataque. |
+| Voto repetido (Q04) | Rechazar | Rechazado: 2 votos, 2 organizaciones, error `Validador duplicado.` | `analisis_quorum.json` | El duplicado no cuenta como voto válido y además genera un error que bloquea el bloque. |
+| Tres claves de una organización (Q05) | Rechazar | Rechazado: 3 votos, **1** organización, 0 errores | `analisis_quorum.json` | Las tres firmas son válidas; falla solo la diversidad organizacional. Se cuentan organizaciones, no claves. |
+| Validador desconocido (Q06) | Rechazar | Rechazado: 3 votos, 3 organizaciones, error `Validador desconocido.` | `analisis_quorum.json` | Se alcanza el umbral, pero la política estricta rechaza cualquier voto no atribuible al registro. |
+| Votos para otro bloque (Q07) | Rechazar | Rechazado: 0 votos válidos, 3 errores `Voto con contenido o firma inválidos.` | `resultados.json`, `analisis_quorum.json` | Cada voto firma el hash de un bloque concreto: no sirve para aprobar otro. |
 | Historial íntegro con checkpoint (C01) | Aceptar | Aceptado | `cadena.json`, `checkpoint.json` | Enlaces, raíces, firmas, quórum y referencia final coinciden. |
 | Hashes recalculados (C03) | Rechazar | Rechazado | `resultados.json` | El atacante rehace raíces y hashes, pero no puede rehacer la firma del productor ni los votos del bloque. |
 | Cadena truncada con checkpoint (C04) | Rechazar | Rechazado | `resultados.json` | El checkpoint dice 3 bloques y `a5b9faab…`; la copia tiene 2. |
@@ -102,7 +104,7 @@ Comandos: `node scripts/ejecutar.mjs` dio **29/29** ([evidencias/resultados.json
 | Restauración de la identidad autorizada (R01) | Aceptar | Aceptado | `respaldo_cifrado.json` | Se descifra, la huella coincide con la del productor (`5df2ac23…`) y la firma del desafío se verifica. |
 | Contraseña incorrecta, huella diferente, respaldo manipulado (R02 a R04) | Rechazar | Rechazado | `resultados.json` | GCM detecta la contraseña errónea y la etiqueta alterada; una huella distinta impide aceptar una clave que no es la autorizada. |
 
-**Replicación:** las cuatro copias de [evidencias/nodos/](../evidencias/nodos/) y `cadena.json` tienen el mismo MD5 (`8602facc…`).
+**Replicación:** las cuatro copias de [evidencias/nodos/](../evidencias/nodos/) y `cadena.json` tienen el mismo **SHA-256** (`987ae053…`), registrado en [evidencias/analisis_quorum.json](../evidencias/analisis_quorum.json). Se usa SHA-256 y no MD5 porque MD5 tiene colisiones conocidas y no sirve como evidencia de integridad.
 
 **Correcciones durante el trabajo.**
 - *Fecha imposible (E04):* la primera idea, rechazar solo si `Date` devuelve `NaN`, aceptaría `2026-02-30` porque V8 lo convierte en `2026-03-02`. Lo comprobé en consola (`new Date('2026-02-30T10:00:00.000Z').getTime()` devuelve un número) y lo corregí con la ida y vuelta `toISOString()`. E04 pasa.
