@@ -15,7 +15,7 @@
 | Matriz de requisitos, pruebas y evidencias | [docs/MATRIZ.md](docs/MATRIZ.md) |
 | Registro de cambios | `git log` |
 
-**Requisitos:** Node.js 24 (verificado con 24.22.3); no requiere paquetes de npm. Archivos modificados: `src/actividad.mjs`, `docs/INFORME.md`, este README y `.gitignore` (este último para no versionar el PDF del caso, que tiene derechos reservados). Se añadieron `docs/MATRIZ.md` y `evidencias/`. Las pruebas originales no se modificaron.
+**Requisitos:** Node.js 24 (verificado con 24.22.3); no requiere paquetes de npm. Archivos modificados: `src/actividad.mjs`, `docs/INFORME.md`, este README y `.gitignore` (este último para no versionar el PDF del caso, que tiene derechos reservados). Se añadieron `docs/MATRIZ.md`, `evidencias/` y `scripts/analisis_quorum.mjs`. Este script lee solo las evidencias públicas de la misma ejecución y documenta votos válidos, organizaciones y errores de cada caso de quórum, junto con el SHA-256 de las réplicas, en `evidencias/analisis_quorum.json`. Las pruebas originales no se modificaron.
 
 Para reproducir la entrega:
 
@@ -26,6 +26,7 @@ node scripts/ejecutar.mjs
 node --test test/*.test.mjs
 node scripts/trazabilidad.mjs CAC-201
 node scripts/trazabilidad.mjs CAC-202
+node scripts/analisis_quorum.mjs
 ```
 
 Cada ejecución genera identidades nuevas, por lo que los hashes cambian; las evidencias versionadas corresponden a una única ejecución.
